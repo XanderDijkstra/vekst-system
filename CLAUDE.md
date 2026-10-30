@@ -7,6 +7,16 @@ Repoet er en fork av `bouw-flow-boost` (Aannemer Systeem, NL/BE). Det betyr at
 mye av koden har **nederlandske filnavn med norske URL-er** — se "Navnegiving"
 under. Ikke anta at noe er BouwFlow bare fordi filnavnet er nederlandsk.
 
+**Hosting: Cloudflare Workers** (worker `vekst-system`, konto info@fx-media.no) —
+statisk `dist/` som Workers static assets + et lite Worker-skript for `/api/*`
+(`worker/index.js` pakker inn `api/download.js` og `api/marketing-scan.js`).
+Deploy: `npm run deploy` (= build + `wrangler deploy`). Forhåndsvisning:
+https://vekst-system.tiny-fire-1523.workers.dev. Til DNS er flyttet serverer
+Vercel fortsatt domenet. En push til `main` deployer **ikke** til Cloudflare med
+mindre Workers Builds (Git-integrasjon) er koblet til — artikkel-rutinen i skyen
+er avhengig av det. Maks filstørrelse for assets er 25 MiB (gjelder videoene i
+`public/videos`).
+
 **Repo-plassering:** `C:\dev\vekst-system` (flyttet hit 2026-07-30 — lå
 tidligere utpakket rett i hjemmemappen `C:\Users\info`).
 

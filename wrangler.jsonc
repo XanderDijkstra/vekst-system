@@ -1,0 +1,27 @@
+{
+  // Vekst Systemet — Vite SPA (./dist, with prerendered dist/<route>/index.html) served as Workers static assets.
+  // The Worker script only runs for /api/* (download + marketing-scan); every other path is a plain asset.
+  // Build: `npm run build`. Deploy: `npm run deploy`.
+  // Optional secrets (none were set on Vercel either): ANTHROPIC_API_KEY (marketing-scan),
+  // SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY (download lead log), DOWNLOAD_URL_<SLUG>.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vekst-system",
+  "main": "./worker/index.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    // Unknown routes fall back to index.html (same as the Vercel "/(.*) -> /index.html" rewrite).
+    "not_found_handling": "single-page-application",
+    // /foo serves dist/foo/index.html; /foo/ redirects to /foo (Vercel trailingSlash: false).
+    "html_handling": "drop-trailing-slash"
+  },
+  // Until the domain is attached the site lives on the workers.dev subdomain.
+  // When the domain is live: add routes [{ "pattern": "<domain>", "custom_domain": true }] and set workers_dev to false.
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}

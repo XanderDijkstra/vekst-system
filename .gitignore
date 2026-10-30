@@ -63,3 +63,6 @@ dist-ssr
 !/vercel.json
 !/vite.config.ts
 !/vitest.config.ts
+.vercel
+!/wrangler.jsonc
+!/worker/
